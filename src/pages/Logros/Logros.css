@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+  --bg-main: #f4f6f9;
+  --bg-card: #ffffff;
+  --text-title: #001e82;
+  --text-body: #1e293b;
+  --bar-border: #cbd5e1;
+  --logo-neon: 0 0 10px rgba(0,30,130,0.2);
+}
+
+[data-theme="dark"] {
+  --bg-main: #000000;
+  --bg-card: #0a0a0d;
+  --text-title: #00d2ff;
+  --text-body: #ffffff;
+  --bar-border: #222226;
+  --logo-neon: 0 0 14px rgba(0,210,255,0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+
+html, body, #root { width: 100%; min-height: 100vh; background-color: var(--bg-main); }
+
+.logros-wrapper {
+  width: 100%; min-height: 100vh;
+  background-color: var(--bg-main);
+  display: flex; justify-content: center;
+  padding: 40px 20px 60px;
+}
+
+.logros-mobile-home {
+  display: none;
+  position: fixed; top: 20px; left: 20px;
+  width: 50px; height: 50px;
+  background: var(--bg-card); border: 2px solid var(--text-title);
+  border-radius: 12px; cursor: pointer;
+  justify-content: center; align-items: center;
+  box-shadow: var(--logo-neon); z-index: 100;
+}
+.logros-mobile-home img { width: 65%; object-fit: contain; }
+
+.logros-container { width: 100%; max-width: 700px; }
+
+.logros-header {
+  display: flex; align-items: center; gap: 24px;
+  margin-bottom: 40px; padding-bottom: 24px;
+  border-bottom: 2px solid var(--bar-border);
+}
+
+.logros-icon-big {
+  width: 80px; height: 80px; border-radius: 20px;
+  background: var(--bg-card); border: 2px solid var(--text-title);
+  box-shadow: var(--logo-neon);
+  display: flex; justify-content: center; align-items: center;
+  flex-shrink: 0;
+}
+.logros-icon-big img { width: 75%; object-fit: contain; }
+
+.logros-title {
+  font-size: 2rem; font-weight: 700;
+  color: var(--text-title); letter-spacing: 1px;
+}
+.logros-sub { font-size: 0.88rem; color: var(--text-body); opacity: 0.7; margin-top: 4px; }
+
+.logros-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 30px; }
+
+.logro-card {
+  display: flex; align-items: center; gap: 16px;
+  padding: 20px 24px; border-radius: 18px;
+  border: 2px solid var(--bar-border);
+  background: var(--bg-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.logro-card.desbloqueado {
+  border-color: #22c55e;
+  box-shadow: 0 4px 15px rgba(34,197,94,0.15);
+}
+
+.logro-card.bloqueado { opacity: 0.6; }
+
+.logro-card:hover { transform: translateY(-3px); }
+
+.logro-emoji { font-size: 2rem; flex-shrink: 0; }
+
+.logro-info { flex: 1; }
+.logro-info h3 { font-size: 1rem; font-weight: 700; color: var(--text-title); margin-bottom: 4px; }
+.logro-info p { font-size: 0.82rem; color: var(--text-body); opacity: 0.8; }
+
+.logro-estado { font-size: 1.4rem; flex-shrink: 0; }
+
+.btn-volver {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-title); font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 0.9rem; text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .logros-wrapper { padding: 80px 16px 40px; }
+  .logros-mobile-home { display: flex; }
+  .logros-title { font-size: 1.5rem; }
+}
+/* ============================================================
+   AGREGADO: aviso de logro recién desbloqueado
+============================================================ */
+.logro-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 2px solid var(--text-title);
+  border-radius: 14px;
+  padding: 14px 20px;
+  box-shadow: var(--logo-neon);
+  z-index: 300;
+  cursor: pointer;
+  animation: logroToastIn 0.4s ease-out;
+  max-width: 90%;
+}
+
+@keyframes logroToastIn {
+  from { transform: translate(-50%, -20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.logro-toast-emoji {
+  font-size: 32px;
+}
+
+.logro-toast strong {
+  color: var(--text-title);
+  font-size: 14px;
+  display: block;
+}
+
+.logro-toast p {
+  color: var(--text-body);
+  font-size: 13px;
+  margin: 2px 0 0;
+}

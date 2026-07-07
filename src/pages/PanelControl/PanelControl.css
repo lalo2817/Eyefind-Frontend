@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+  --bg-main: #f4f6f9;
+  --bg-card: #ffffff;
+  --text-title: #001e82;
+  --text-body: #1e293b;
+  --bar-border: #cbd5e1;
+}
+
+[data-theme="dark"] {
+  --bg-main: #000000;
+  --bg-card: #0a0a0d;
+  --text-title: #00d2ff;
+  --text-body: #ffffff;
+  --bar-border: #222226;
+}
+
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.panel-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.panel-container {
+  width: 100%;
+  max-width: 560px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.panel-header h1 {
+  color: var(--text-title);
+  font-size: 1.4rem;
+}
+
+.panel-volver {
+  background: transparent;
+  border: 1px solid var(--bar-border);
+  color: var(--text-body);
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.panel-cargando {
+  color: var(--text-body);
+  opacity: 0.7;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.panel-seccion {
+  background: var(--bg-card);
+  border: 1px solid var(--bar-border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.panel-seccion h3 {
+  color: var(--text-title);
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+
+.panel-dato {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bar-border);
+  color: var(--text-body);
+}
+
+.panel-dato:last-child {
+  border-bottom: none;
+}
+
+.panel-label {
+  opacity: 0.7;
+}
+
+.panel-valor {
+  font-weight: 600;
+}
+
+.panel-peligro {
+  border-color: #ff6b6b55;
+}
+
+.panel-aviso {
+  color: var(--text-body);
+  opacity: 0.8;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.btn-eliminar-cuenta {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-eliminar-cuenta:hover {
+  background: rgba(255,107,107,0.1);
+}
+
+.panel-confirmar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel-confirmar p {
+  color: var(--text-body);
+  font-size: 0.9rem;
+}
+
+.panel-input {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--bar-border);
+  background: var(--bg-main);
+  color: var(--text-body);
+  font-size: 0.95rem;
+}
+
+.panel-error {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+}
+
+.panel-confirmar-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-cancelar {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--bar-border);
+  color: var(--text-body);
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-confirmar-eliminar {
+  flex: 1;
+  background: #ff6b6b;
+  border: none;
+  color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-confirmar-eliminar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

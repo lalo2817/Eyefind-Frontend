@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+
+/* Aislar todo el login */
+.login-page * {
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* ============================
+   CONTENEDOR PRINCIPAL
+   ============================ */
+.login-page {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #001e82, #00d2ff);
+  overflow: hidden;
+}
+
+/* ============================
+   PANEL IZQUIERDO
+   ============================ */
+.login-page .left-panel {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px;
+  color: #fff;
+  text-align: center;
+  position: relative;
+}
+
+/* Glow animado */
+.login-page .left-panel::before {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(0,210,255,0.45), transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: pulseGlow 6s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+
+.login-page .welcome-content {
+  max-width: 480px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================
+   AVATAR (IMAGEN)
+   ============================ */
+.login-page .avatar-container {
+  width: 280px !important;
+  height: 280px !important;
+  margin: 0 auto 30px auto;
+  border-radius: 50%;
+  overflow: hidden !important;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  border: 4px solid rgba(255,255,255,0.25);
+  flex-shrink: 0 !important;
+}
+
+.login-page .avatar-img {
+  width: 140% !important;
+  height: 140% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Títulos */
+.login-page .welcome-content h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.login-page .welcome-content p {
+  font-size: 1.15rem;
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+/* ============================
+   PANEL DERECHO
+   ============================ */
+.login-page .right-panel {
+  flex: 1;
+  background: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px;
+}
+
+/* Caja del formulario */
+.login-page .form-container {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.75);
+  padding: 45px;
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+  backdrop-filter: blur(14px);
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-page .form-container h2 {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+/* ============================
+   INPUTS
+   ============================ */
+.login-page .input-group {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 2.5px solid #001e82;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  padding: 0 20px;
+  height: 58px;
+  transition: all 0.25s ease;
+}
+
+.login-page .input-group:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,30,130,0.15);
+}
+
+.login-page .input-group:focus-within {
+  border-color: #00d2ff;
+}
+
+.login-page .icon-left img {
+  width: 28px;
+  height: 28px;
+}
+
+.login-page .input-group input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 600;
+  background: transparent;
+}
+
+/* ============================
+   LOCK ICON
+   ============================ */
+.login-page .icon-right-lock {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+}
+
+.login-page .lock-icon {
+  width: 18px;
+  height: 16px;
+  border: 2px solid #00d2ff;
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  margin-top: -6px;
+}
+
+.login-page .lock-icon::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 14px;
+  background-color: #00d2ff;
+  border-radius: 2px;
+  top: 10px;
+  left: -2px;
+}
+
+.login-page .icon-right-lock.locked .lock-icon,
+.login-page .icon-right-lock.locked .lock-icon::after {
+  background-color: #ff3333;
+  border-color: #ff3333;
+}
+
+/* ============================
+   ERRORES
+   ============================ */
+.login-page .login-error {
+  color: #cc0000;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #ffe5e5;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* ============================
+   OLVIDASTE TU CONTRASEÑA
+   ============================ */
+.login-page .forgot-password {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.login-page .forgot-password span {
+  color: #001e82 !important;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: right;
+}
+
+.login-page .forgot-password span:hover {
+  color: #00d2ff !important;
+}
+
+/* ============================
+   BOTONES
+   ============================ */
+.login-page .btn-primary {
+  width: 100%;
+  height: 58px;
+  background: #001e82;
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 20px rgba(0,30,130,0.25);
+  margin-bottom: 30px;
+}
+
+.login-page .btn-primary:hover:not(:disabled) {
+  background: #002bb5;
+  transform: translateY(-3px);
+}
+
+.login-page .btn-primary:active {
+  transform: translateY(2px);
+}
+
+.login-page .btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ============================
+   REGISTRO
+   ============================ */
+.login-page .register-section {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.login-page .register-section p {
+  color: #001e82 !important;
+  font-weight: 700;
+  margin-bottom: 10px !important;
+  font-size: 1rem;
+}
+
+.login-page .btn-register {
+  width: 100%;
+  padding: 16px 0;
+  border: 2.5px solid #3611fa !important;
+  border-radius: 16px;
+  color: #3611fa !important;
+  background: transparent;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.login-page .btn-register:hover {
+  background: #3611fa !important;
+  color: #ffffff !important;
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+@media (max-width: 768px) {
+  .login-page {
+    flex-direction: column;
+  }
+
+  .login-page .left-panel {
+    display: none;
+  }
+
+  .login-page .right-panel {
+    padding: 40px 24px;
+  }
+
+  .login-page .form-container {
+    padding: 35px;
+  }
+}

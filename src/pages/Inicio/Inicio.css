@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+:root {
+  --bg-primary: #001254;
+  --bg-secondary: #001e82;
+  --accent-neon: #00d2ff;
+  --accent-purple: #7000ff;
+  --text-light: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.inicio-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: linear-gradient(-45deg, #001254, #001e82, #14003b, #004b6e);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text-light);
+}
+
+.inicio-container {
+  text-align: center;
+  max-width: 550px;
+  width: 100%;
+  padding: 50px 40px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 24px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  animation: fadeInContainer 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.inicio-logo-box {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 35px auto;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle, #001e82 0%, #001354 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--accent-neon);
+  box-shadow: 0 0 30px rgba(0, 210, 255, 0.2),
+              inset 0 0 20px rgba(0, 210, 255, 0.2);
+  animation: floatAnimation 4s ease-in-out infinite;
+}
+
+.inicio-logo {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.5));
+}
+
+.inicio-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+  padding: 0 10px;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #ffffff 30%, var(--accent-neon));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.inicio-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 45px;
+  padding: 0 5px;
+}
+
+.inicio-btn {
+  display: inline-block;
+  padding: 16px 60px;
+  background: linear-gradient(90deg, var(--accent-neon), var(--accent-purple));
+  background-size: 200% auto;
+  color: #ffffff;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  border-radius: 50px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: 0 10px 25px rgba(0, 210, 255, 0.3);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.inicio-btn:hover {
+  background-position: right center;
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(112, 0, 255, 0.4),
+              0 0 15px rgba(0, 210, 255, 0.5);
+}
+
+.inicio-btn:active {
+  transform: translateY(-1px);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInContainer {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatAnimation {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@media (max-width: 480px) {
+  .inicio-wrapper {
+    padding: 20px;
+  }
+
+  .inicio-container {
+    padding: 40px 20px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .inicio-logo-box {
+    width: 140px;
+    height: 140px;
+    margin-bottom: 30px;
+  }
+
+  .inicio-title {
+    font-size: 2rem;
+  }
+
+  .inicio-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 40px;
+  }
+
+  .inicio-btn {
+    width: 100%;
+    max-width: 290px;
+    padding: 15px 0;
+    font-size: 1rem;
+  }
+}
